@@ -18,9 +18,42 @@ This project is a boilerplate for creating Reveal.js presentations on GitLab. It
 
 ### 2. Installation
 
+If you've cloned this repository manually, install the dependencies:
+
 ```bash
 # Install dependencies
 bun install
+```
+
+### Alternatively, use `bun create`
+
+You can bootstrap a new project directly from the remote Git repository:
+
+```bash
+bun create gitlab.cern.ch:cmcrobotics/reveal-template.git my-presentation
+cd my-presentation
+```
+
+#### Using a local copy as a template
+
+If you have a local clone of this template and want to use it to create a new project:
+
+```bash
+bun create ./path/to/reveal-template my-presentation
+```
+
+#### Making the template globally available
+
+To make this template available as a global shorthand (e.g., `bun create reveal-template my-presentation`), you can symlink it into Bun's template directory:
+
+```bash
+mkdir -p ~/.bun-create
+ln -s $(pwd) ~/.bun-create/reveal-template
+```
+
+Now you can create a new presentation from anywhere using:
+```bash
+bun create reveal-template my-presentation
 ```
 
 ### 3. (optional) Setup the RevealJS Microservice
@@ -57,7 +90,7 @@ To correctly configure GitLab Pages settings, you can use the provided `bin/setu
    ```env
    GITLAB_TOKEN=your_token_here
    ```
-3. (Optional) Set your **Project ID** in `package.json` under the `gitlab_project_id` field.
+3. (Optional) Set your **Project ID** in `package.json` under the `gitlab_project_id` field and your **Gitlab Pages domain** under the `domain` field.
 4. Run the script:
    ```bash
    bun bin/setup-gitlab.js

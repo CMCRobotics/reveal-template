@@ -1,5 +1,5 @@
 import { $ } from "bun";
-import pkg from "./package.json" assert { type: "json" };
+import pkg from "../package.json" assert { type: "json" };
 
 async function ask(question) {
     process.stdout.write(question);
@@ -83,8 +83,12 @@ try {
 
 // Custom Domain
 const addDomain = await ask("Do you want to add a custom domain? (y/N): ");
+
 if (addDomain.toLowerCase() === 'y') {
-    const domainName = await ask("Enter the custom domain name (e.g., my-presentation.cern.ch): ");
+    let domainName = pkg.domain;
+    if (!domainName) {
+      domainName = await ask("Enter the custom domain name (e.g., my-presentation.web.cern.ch): ");
+    }
     if (domainName) {
         console.log(`Adding custom domain: ${domainName}...`);
         try {
