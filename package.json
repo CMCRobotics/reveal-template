@@ -1,0 +1,26 @@
+{
+  "name": "revealjs-template",
+  "version": "1.0.0",
+  "description": "A generic Reveal.js presentation template for GitLab Projects.",
+  "module": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "bun run build && bun x live-server resources",
+    "build": "mkdir -p resources/webjars/reveal.js/dist resources/webjars/reveal.js/plugin && cp -rv node_modules/reveal.js/dist/* resources/webjars/reveal.js/dist && cp -rv node_modules/reveal.js/plugin/* resources/webjars/reveal.js/plugin"
+  },
+  "keywords": [
+    "revealjs",
+    "presentation",
+    "gitlab",
+    "template"
+  ],
+  "author": "CERN",
+  "gitlab_project_id": "",
+  "license": "ISC",
+  "dependencies": {
+    "reveal.js": "^5.0.1"
+  },
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
+}

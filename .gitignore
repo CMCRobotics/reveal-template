@@ -1,0 +1,5 @@
+reveal-microservice
+node_modules/
+public/
+resources/webjars/
+.env

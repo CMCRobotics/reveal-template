@@ -1,0 +1,100 @@
+# Reveal.js GitLab Template
+
+This project is a boilerplate for creating Reveal.js presentations on GitLab. It's optimized for the CERN GitLab instance and uses **Bun** for development.
+
+## Features
+
+- **Bun Integration**: Faster dependency management and execution.
+- **RevealJS Microservice**: Integrated with a lightweight Go-based microservice for serving presentations.
+- **GitLab CI/CD**: Automatic deployment to GitLab Pages (supporting versioned docs and MR previews).
+- **Setup Script**: Automates GitLab Pages configuration via the GitLab API.
+
+## Local Development
+
+### 1. Prerequisites
+
+- [Bun](https://bun.sh/) installed locally.
+- A GitLab account (CERN GitLab recommended).
+
+### 2. Installation
+
+```bash
+# Install dependencies
+bun install
+```
+
+### 3. (optional) Setup the RevealJS Microservice
+
+This project can use the `revealjs-microservice` to serve and manage the presentation assets. Run the initialization script to download the binary:
+
+```bash
+chmod +x init.sh
+./init.sh
+```
+
+The `init.sh` script downloads the static binary from the GitHub repository (`bcopy/revealjs-microservice`). This microservice simplifies the way Reveal.js assets are served and is designed for static environments like GitLab Pages.
+
+### 4. Running Locally
+
+To start the development server:
+
+```bash
+bun start
+```
+
+This will:
+- Build the project (copy Reveal.js assets to the `resources` directory).
+- Start a local server (using `live-server`) to serve the `resources` folder.
+
+## GitLab Pages Setup
+
+To correctly configure GitLab Pages settings, you can use the provided `bin/setup-gitlab.js` script.
+
+### Using the setup script
+
+1. Generate a **Personal Access Token** in GitLab with the `api` scope.
+2. (Optional) Create a `.env` file in the project root:
+   ```env
+   GITLAB_TOKEN=your_token_here
+   ```
+3. (Optional) Set your **Project ID** in `package.json` under the `gitlab_project_id` field.
+4. Run the script:
+   ```bash
+   bun bin/setup-gitlab.js
+   ```
+   *Note: If you don't provide the token or Project ID in advance, the script will prompt you for them.*
+
+5. Follow the prompts to:
+   - Enable "Use Unique Domain".
+   - (Optional) Add a custom domain.
+
+This script ensures that your pages are served from a unique subdomain and that no primary domain is strictly enforced, making it easier to manage multiple environments (Production, Develop, MR previews).
+
+## GitLab CI/CD
+
+The template includes a `.gitlab-ci.yml` that handles deployments:
+
+- **Main/Master branch**: Deploys to the root of your GitLab Pages URL.
+- **Tags**: Deploys to a versioned path (e.g., `/v1.0.0/`).
+- **Develop branch**: Deploys to `/develop/`.
+- **Merge Requests**: Can be manually deployed to `/mr-<id>/` for previewing changes.
+
+All deployments use the `oven/bun` Docker image for the build process.
+
+## Customizing Your Presentation
+
+- Edit your slides in the `resources` directory.
+- Update `package.json` with your project name and details.
+- Modify the `build` script in `package.json` if you change your asset structure.
+
+## Setting this project as a GitLab Group Template
+
+To allow your colleagues to use this project as a template when creating new projects in your GitLab group:
+
+1.  **Push this project** to a repository in your GitLab group.
+2.  Go to your **Group Settings** -> **General**.
+3.  Expand the **Templates** section.
+4.  Select this project in the **Templates project** dropdown.
+5.  Click **Save changes**.
+
+Now, when any member of the group creates a new project, they can choose **Create from template** and select your project from the **Group** tab.
