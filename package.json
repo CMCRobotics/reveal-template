@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "start": "bun run build && bun x live-server resources",
-    "build": "mkdir -p resources/webjars/reveal.js/dist resources/webjars/reveal.js/plugin && cp -rv node_modules/reveal.js/dist/* resources/webjars/reveal.js/dist && cp -rv node_modules/reveal.js/plugin/* resources/webjars/reveal.js/plugin"
+    "build": "mkdir -p resources/webjars/reveal.js/dist resources/webjars/reveal.js/plugin && cp -rv node_modules/reveal.js/dist/* resources/webjars/reveal.js/dist && cp -rv node_modules/reveal.js/plugin/* resources/webjars/reveal.js/plugin",
+    "setup-gitlab-pages": "bun bin/setup-gitlab-pages.js"
   },
   "keywords": [
     "revealjs",

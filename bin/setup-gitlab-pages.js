@@ -56,31 +56,6 @@ try {
     process.exit(1);
 }
 
-// Update Pages settings
-console.log("Updating GitLab Pages settings (enabling Unique Domain)...");
-try {
-    const updateResponse = await fetch(`${GITLAB_URL}/api/v4/projects/${projectId}`, {
-        method: "PUT",
-        headers: {
-            "PRIVATE-TOKEN": token,
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-            pages_unique_domain: true
-        })
-    });
-
-    const updateData = await updateResponse.json();
-    if (updateData.pages_unique_domain === true) {
-        console.log("✅ Success: 'Use Unique Domain' is now enabled.");
-    } else {
-        console.error("❌ Failed to update 'Use Unique Domain'.");
-        console.debug(updateData);
-    }
-} catch (e) {
-    console.error(`Error updating settings: ${e.message}`);
-}
-
 // Custom Domain
 const addDomain = await ask("Do you want to add a custom domain? (y/N): ");
 
