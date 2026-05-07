@@ -1,0 +1,55 @@
+name: GitHub Pages CI
+
+on:
+  push:
+    branches:
+      - main
+      - master
+      - develop
+    tags:
+      - 'v*'
+  pull_request:
+    types:
+      - opened
+      - synchronize
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v1
+
+      - name: Install dependencies
+        run: bun install
+
+      - name: Build project
+        run: bun run build
+
+      - name: Copy resources to public
+        run: cp -r resources public
+
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./public
+          # You can customize the deploy branch if needed, default is gh-pages
+          # publish_branch: gh-pages
+          # Conditional path prefix based on branch or tag
+          destination_dir: ${{ 
+            github.event_name == 'push' && 
+            startsWith(github.ref, 'refs/tags/v') && 
+            format('tags/{0}', github.ref_name) || 
+            github.event_name == 'push' && 
+            (github.ref == 'refs/heads/develop' && 'develop' || 
+             github.ref == 'refs/heads/main' && '' || 
+             github.ref == 'refs/heads/master' && '') || 
+            github.event_name == 'pull_request' && 
+            format('pull-requests/{0}', github.event.number) || 
+            ''
+          }}
