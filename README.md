@@ -30,7 +30,7 @@ bun install
 You can bootstrap a new project directly from the remote Git repository:
 
 ```bash
-bun create gitlab.cern.ch:cmcrobotics/reveal-template.git my-presentation
+bun create cmcrobotics/reveal-template my-presentation
 cd my-presentation
 ```
 
