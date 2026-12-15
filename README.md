@@ -72,7 +72,7 @@ The `init.sh` script downloads the static binary from the GitHub repository (`bc
 To start the development server:
 
 ```bash
-bun start
+bun run dev
 ```
 
 This will:
